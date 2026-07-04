@@ -1,0 +1,20 @@
+beacon_command_register(
+    "geolocation_bof",
+    "Get Windows geolocation coordinates",
+    "Use: geolocation_bof"
+);
+
+alias geolocation_bof {
+    local('$bid $barch $handle $data $args');
+
+    $bid = $1;
+    $barch = barch($bid);
+
+    $handle = openf(script_resource("dist/BOF. $+ $barch $+ .o"));
+    $data = readb($handle, -1);
+    closef($handle);
+
+    $args = bof_pack($bid, "");
+    btask($bid, "Running geolocation_bof by (@codex_tf2)");
+    beacon_inline_execute($bid, $data, "go", $args);
+}
